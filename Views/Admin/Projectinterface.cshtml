@@ -1,0 +1,180 @@
+﻿@{
+    ViewBag.Title = "Vistara Airways Admin Panel";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>@ViewBag.Title</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom right, #eef6fb, #ffffff);
+        }
+
+        header {
+            background-color: #004080;
+            color: white;
+            padding: 10px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            header .title {
+                flex-grow: 1;
+                text-align: center;
+                font-size: 22px;
+                font-weight: bold;
+                color: white;
+            }
+
+            header .nav-buttons a {
+                color: white;
+                margin-left: 15px;
+                text-decoration: none;
+                font-weight: 500;
+                padding: 6px 12px;
+                border-radius: 4px;
+                transition: background 0.3s ease;
+            }
+
+                header .nav-buttons a:hover {
+                    background-color: #0066cc;
+                }
+
+        .hero {
+            text-align: center;
+            padding: 60px 30px 30px;
+        }
+
+            .hero h1 {
+                font-size: 36px;
+                color: #003366;
+                margin-bottom: 15px;
+            }
+
+            .hero p {
+                font-size: 18px;
+                color: #555;
+                max-width: 700px;
+                margin: 0 auto;
+            }
+
+        .info-section {
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+            .info-section img {
+                max-width: 400px;
+                width: 90%;
+                border-radius: 10px;
+                margin-bottom: 20px;
+            }
+
+            .info-section h2 {
+                font-size: 28px;
+                color: #003366;
+                margin-bottom: 15px;
+            }
+
+            .info-section p {
+                font-size: 16px;
+                color: #444;
+                max-width: 800px;
+                margin: 0 auto 30px;
+            }
+
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            padding: 20px;
+            width: 260px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+            .card h3 {
+                color: #004080;
+                margin-bottom: 10px;
+            }
+
+            .card p {
+                color: #333;
+                font-size: 14px;
+            }
+
+        .footer-note {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            color: #666;
+            background-color:darkcyan;
+            margin-top: 40px;
+            color:black;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="title">Vistara Airways</div>
+        <div class="nav-buttons">
+            <a href="Login">Login</a>
+            <a href="contactus">Contact Us</a>
+            <a href="aboutus">About Us</a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>Vistara Airways Admin Panel</h1>
+        <p>Seamlessly manage airline operations with real-time access to flights, passenger information, and internal data systems.</p>
+    </div>
+
+    <div class="info-section">
+        <img src="~/Content/Images/po.jpg" alt="Airplane" />
+
+        <h2>Dashboard Overview</h2>
+        <p>
+            The Admin Interface provides a streamlined and intuitive experience for aviation administrators. With clean modules and interactive layouts,
+            it simplifies flight scheduling, passenger monitoring, and crew management. Below are key modules integrated into this panel.
+        </p>
+
+        <div class="cards-container">
+            <div class="card">
+                <h3>Flight Scheduling</h3>
+                <p>Easily schedule, update, or remove flights from the airline system with conflict detection and route suggestions.</p>
+            </div>
+            <div class="card">
+                <h3>Passenger Insights</h3>
+                <p>Access real-time data of passengers, including booking history, check-in status, and preferences.</p>
+            </div>
+            <div class="card">
+                <h3>Operational Logs</h3>
+                <p>Maintain records of aircraft logs, technical incidents, and in-flight reports for auditing and compliance.</p>
+            </div>
+            <div class="card">
+                <h3>Staff Coordination</h3>
+                <p>Assign roles, manage rosters, and view performance metrics of cabin and ground crew staff.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        &copy; 2025 Vistara Airways | Admin System UI
+    </div>
+
+</body>
+</html>

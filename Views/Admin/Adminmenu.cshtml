@@ -1,0 +1,158 @@
+﻿@{
+    ViewBag.Title = "Admin Dashboard";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #f2f9ff, #ffffff);
+            color: #333;
+        }
+
+        .nav-bar {
+            background-color: #003366;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .nav-bar h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            margin-left: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease, background 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 6px;
+        }
+
+        .nav-links a:hover {
+            background-color: #0059b3;
+        }
+
+        .main-container {
+            max-width: 960px;
+            margin: 60px auto;
+            padding: 40px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #002b5c;
+            margin-bottom: 30px;
+        }
+
+        .main-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .menu-links {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .menu-links a {
+            background-color: #0066cc;
+            color: white;
+            padding: 14px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            width: 300px;
+            box-shadow: 0 4px 10px rgba(0, 102, 204, 0.2);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .menu-links a:hover {
+            background-color: #004c99;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+            margin-top: 60px;
+        }
+
+        @@media (max-width: 600px) {
+            .main-container {
+                margin: 20px;
+                padding: 25px;
+            }
+
+            .menu-links a {
+                width: 100%;
+            }
+
+            .nav-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                margin-top: 10px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-bar">
+        <h1>Vistara Admin Panel</h1>
+        <div class="nav-links">
+            <a href="Login">Home</a>
+            <a href="#">Menu</a>
+            <a href="#">Contact Us</a>
+            <a href="">Sign Out</a>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <h2>Welcome to the Admin Dashboard</h2>
+
+        <img src="~/Content/Images/po.jpg" alt="Airplane Image" />
+
+        <div class="menu-links">
+            <a href="@Url.Action("Add", "AdminCRUD")">Add Flight Information</a>
+            <a href="@Url.Action("view", "AdminCRUD")">Update & Delete Flight Information</a>
+            <a href="@Url.Action("Pview", "AdminCRUD")">View Passenger Details</a>
+            <a href="Adminhome">Return to Admin Home</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2025 Vistara Airways | Admin Dashboard
+    </div>
+
+</body>
+</html>

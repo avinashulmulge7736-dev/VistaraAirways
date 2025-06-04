@@ -1,0 +1,106 @@
+﻿@model VistaraAirways.Models.Flightdetails
+
+@{
+    ViewBag.Title = "Update Flight";
+}
+
+<h2 style="text-align:center; color: darkred;">Add Flight Details</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div style="background: linear-gradient(to right, #ffc0cb, #ccffcc); padding: 20px; border-radius: 10px; display: flex; justify-content: space-between;">
+
+        <!-- Flight Details Column -->
+        <div style="width: 48%;">
+            <h3 style="color: red; text-align: center;">Flight Details</h3>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.FCode)
+                @Html.TextBoxFor(m => m.FCode, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.FCode, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Source)
+                @Html.TextBoxFor(m => m.Source, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Source, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Destination)
+                @Html.TextBoxFor(m => m.Destination, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Destination, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Arrival, "Arrival Time")
+                @Html.TextBoxFor(m => m.Arrival, new { @class = "form-control", type = "datetime-local" })
+                @Html.ValidationMessageFor(m => m.Arrival, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Depature, "Departure Time")
+                @Html.TextBoxFor(m => m.Depature, new { @class = "form-control", type = "datetime-local" })
+                @Html.ValidationMessageFor(m => m.Depature, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.FName, "Flight Name")
+                @Html.TextBoxFor(m => m.FName, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.FName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Fare Details Column -->
+        <div style="width: 48%;">
+            <h3 style="color: red; text-align: center;">Fare Details</h3>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Exe_Seats)
+                @Html.TextBoxFor(m => m.Exe_Seats, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Exe_Seats, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Exe_Fare)
+                @Html.TextBoxFor(m => m.Exe_Fare, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Exe_Fare, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Eco_Seats)
+                @Html.TextBoxFor(m => m.Eco_Seats, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Eco_Seats, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Eco_Fare)
+                @Html.TextBoxFor(m => m.Eco_Fare, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Eco_Fare, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Bus_Seats, "General Seats")
+                @Html.TextBoxFor(m => m.Bus_Seats, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Bus_Seats, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Bus_Fare, "General Fare")
+                @Html.TextBoxFor(m => m.Bus_Fare, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Bus_Fare, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align:center; margin-top:20px;">
+        <input type="submit" value="Insert" class="btn btn-success" style="width: 100px;" />
+        <input type="reset" value="Cancel" class="btn btn-danger" style="width: 100px; margin-left: 20px;" />
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

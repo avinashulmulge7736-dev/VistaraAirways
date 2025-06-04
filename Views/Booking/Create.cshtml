@@ -1,0 +1,245 @@
+﻿@model VistaraAirways.Models.Booking
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Book Your Flight - Vistara Airways</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #e0eafc, #cfdef3);
+        }
+
+        header {
+            background-color: #003366;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .booking-form-container {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .booking-form-container h2 {
+            color: #003366;
+            margin-bottom: 10px;
+        }
+
+        .booking-form-container p {
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .form-section {
+            flex: 1 1 45%;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        .validation-summary-errors {
+            color: #d9534f;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .field-validation-error {
+            color: #d9534f;
+            font-size: 13px;
+        }
+
+        .button-container {
+            width: 100%;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #1e7e34;
+        }
+
+        .btn-reset {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background-color: #a71d2a;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 15px;
+            text-align: center;
+            background: #f2f2f2;
+            font-size: 14px;
+            color: #666;
+        }
+
+        @@media (max-width: 768px) {
+            form {
+                flex-direction: column;
+            }
+
+            .form-section {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Vistara Airways</h1>
+        <p>Your journey begins with us.</p>
+    </header>
+
+    <main>
+        <article class="booking-form-container">
+            <h2>Flight Booking</h2>
+            <p>Please fill in the form below to book your flight. Ensure all fields are accurate to avoid delays at check-in.</p>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "validation-summary-errors" })
+
+                <form aria-label="Flight Booking Form">
+                    <section class="form-section">
+                        <div class="form-group">
+                            @Html.Label("Select Flight")
+                            @Html.DropDownList("Fname", ViewBag.FlightNames as SelectList, "Select Flight", new { @class = "form-control" })
+                            @Html.ValidationMessage("Fname", "", new { @class = "field-validation-error" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.FlyDate, "Departure Date")
+                            @Html.TextBoxFor(m => m.FlyDate, new { type = "date", @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.FlyDate, "", new { @class = "field-validation-error" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Pass_Name, "Passenger Name")
+                            @Html.TextBoxFor(m => m.Pass_Name, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.Pass_Name, "", new { @class = "field-validation-error" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Addr, "Address")
+                            @Html.TextBoxFor(m => m.Addr, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.Addr, "", new { @class = "field-validation-error" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Phone, "Phone Number")
+                            @Html.TextBoxFor(m => m.Phone, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "field-validation-error" })
+                        </div>
+                    </section>
+
+                    <section class="form-section">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Class, "Class (Economy/Business)")
+                            @Html.TextBoxFor(m => m.Class, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.Class, "", new { @class = "field-validation-error" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.SeatNo, "Seat Number")
+                            @Html.TextBoxFor(m => m.SeatNo, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.SeatNo, "", new { @class = "field-validation-error" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.CrdtNo, "Credit Card Number")
+                            @Html.TextBoxFor(m => m.CrdtNo, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.CrdtNo, "", new { @class = "field-validation-error" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Fare, "Fare (₹)")
+                            @Html.TextBoxFor(m => m.Fare, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.Fare, "", new { @class = "field-validation-error" })
+                        </div>
+                    </section>
+
+                    <div class="button-container">
+                        <button type="submit" class="btn btn-submit">Book Now</button>
+                        <button type="reset" class="btn btn-reset">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            }
+        </article>
+    </main>
+
+    <footer>
+        &copy; @DateTime.Now.Year Vistara Airways. All rights reserved.
+    </footer>
+</body>
+</html>

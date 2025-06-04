@@ -1,0 +1,138 @@
+﻿@model IEnumerable<VistaraAirways.Models.Booking>
+
+@{
+    ViewBag.Title = "Passenger Booking List";
+    Layout = null; // remove if using shared layout
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #e0eafc, #cfdef3);
+            margin: 0;
+            padding: 40px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #003366;
+            margin-bottom: 30px;
+        }
+
+        .action-link {
+            color: #1a73e8;
+            margin-right: 8px;
+            text-decoration: none;
+        }
+
+            .action-link:hover {
+                text-decoration: underline;
+            }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+        }
+
+        th {
+            background-color: gray;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #eef5ff;
+        }
+
+        td {
+            color: #333;
+        }
+
+        .table-wrapper {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .top-button {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+            .top-button a {
+                background-color: #007bff;
+                color: white;
+                padding: 10px 16px;
+                text-decoration: none;
+                border-radius: 6px;
+                font-weight: bold;
+            }
+
+                .top-button a:hover {
+                    background-color: #0056b3;
+                }
+    </style>
+</head>
+<body>
+    <div class="table-wrapper">
+        <h2>Passenger Booking List</h2>
+
+        <div class="top-button">
+            <a href="@Url.Action("Create", "Booking")" class="nav-button">Book Now</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.First().FlyDate)</th>
+                    <th>@Html.DisplayNameFor(model => model.First().Pass_Name)</th>
+                    <th>@Html.DisplayNameFor(model => model.First().Addr)</th>
+                    <th>@Html.DisplayNameFor(model => model.First().Phone)</th>
+                    <th>@Html.DisplayNameFor(model => model.First().Class)</th>
+                    <th>@Html.DisplayNameFor(model => model.First().SeatNo)</th>
+                    <th>@Html.DisplayNameFor(model => model.First().CrdtNo)</th>
+                    <th>@Html.DisplayNameFor(model => model.First().Fare)</th>
+                    <th>@Html.DisplayNameFor(model => model.First().FCode)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.FlyDate.ToString("dd MMM yyyy")</td>
+                        <td>@item.Pass_Name</td>
+                        <td>@item.Addr</td>
+                        <td>@item.Phone</td>
+                        <td>@item.Class</td>
+                        <td>@item.SeatNo</td>
+                        <td>@item.CrdtNo</td>
+                        <td>₹ @item.Fare.ToString("N2")</td>
+                        <td>@item.FCode</td>
+                        <td>
+                            <a href="@Url.Action("Deleteemp", new { fcode = item.FCode, seatNo = item.SeatNo })" class="action-link">cancel</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

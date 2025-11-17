@@ -1,0 +1,83 @@
+﻿@* PassengerLogs.cshtml with enhanced styles *@
+@{
+    ViewBag.Title = "PassengerLogs";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background: url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            backdrop-filter: blur(6px);
+        }
+
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            margin-top: 60px;
+        }
+
+        h2 {
+            font-weight: bold;
+            color: #004080;
+            text-shadow: 1px 1px 2px #ccc;
+        }
+
+        .table th, .table td {
+            vertical-align: middle !important;
+            font-size: 15px;
+        }
+
+        .table th {
+            background: #003366;
+            color: white;
+        }
+
+        .badge {
+            font-size: 13px;
+            padding: 6px 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-center mb-4">Passenger Logs</h2>
+
+        <table class="table table-bordered table-hover shadow-sm rounded">
+            <thead class="text-center">
+                <tr>
+                    <th>Passenger ID</th>
+                    <th>Name</th>
+                    <th>Flight No</th>
+                    <th>PNR</th>
+                    <th>Check-In</th>
+                    <th>Seat No</th>
+                    <th>Contact</th>
+                    <th>Preferences</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>PS1001</td><td>Aman Verma</td><td>UK701</td><td>VST123456</td><td><span class="badge bg-success">Checked In</span></td><td>12A</td><td>+91-9876543210</td><td>Veg Meal, Window Seat</td></tr>
+                <tr><td>PS1002</td><td>Priya Sharma</td><td>UK215</td><td>VST654321</td><td><span class="badge bg-warning text-dark">Pending</span></td><td>16C</td><td>+91-9988776655</td><td>Non-Veg Meal</td></tr>
+                <tr><td>PS1003</td><td>Raj Malhotra</td><td>UK701</td><td>VST789012</td><td><span class="badge bg-success">Checked In</span></td><td>14B</td><td>+91-9123456789</td><td>Wheelchair Assistance</td></tr>
+                <tr><td>PS1004</td><td>Neha Yadav</td><td>UK112</td><td>VST341278</td><td><span class="badge bg-danger">Missed</span></td><td>18D</td><td>+91-9001122334</td><td>Vegan Meal</td></tr>
+                <tr><td>PS1005</td><td>Mohit Arora</td><td>UK445</td><td>VST778899</td><td><span class="badge bg-success">Checked In</span></td><td>22F</td><td>+91-9823456790</td><td>Extra Legroom</td></tr>
+                <tr><td>PS1006</td><td>Sneha Patil</td><td>UK556</td><td>VST223344</td><td><span class="badge bg-warning text-dark">Pending</span></td><td>10A</td><td>+91-8112233445</td><td>Blanket, Window Seat</td></tr>
+                <tr><td>PS1007</td><td>Deepak Joshi</td><td>UK999</td><td>VST889900</td><td><span class="badge bg-success">Checked In</span></td><td>11C</td><td>+91-9870011223</td><td>Non-Veg, Extra Pillow</td></tr>
+                <tr><td>PS1008</td><td>Kiran Gupta</td><td>UK110</td><td>VST112233</td><td><span class="badge bg-secondary">Standby</span></td><td>24B</td><td>+91-7890123456</td><td>Wheelchair, Soft Meal</td></tr>
+                <tr><td>PS1009</td><td>Ravi Khanna</td><td>UK220</td><td>VST445566</td><td><span class="badge bg-success">Checked In</span></td><td>19E</td><td>+91-7788990011</td><td>Vegan Meal</td></tr>
+                <tr><td>PS1010</td><td>Sakshi Mehra</td><td>UK305</td><td>VST998877</td><td><span class="badge bg-warning text-dark">Pending</span></td><td>13B</td><td>+91-9090909090</td><td>Low Salt Meal</td></tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

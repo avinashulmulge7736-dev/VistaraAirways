@@ -136,6 +136,22 @@ namespace VistaraAirways.Controllers
             }
             return View();  
         }
+        public ActionResult FlightManagement()
+        {
+            return View();
+
+        }
+        public ActionResult FlightLogs()
+        {
+            return View();
+
+        }
+        public ActionResult CrewManagement()
+        {
+            return View();
+
+        }
+
 
 
 

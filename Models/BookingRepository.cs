@@ -51,12 +51,6 @@ namespace VistaraAirways.Models
             }
         }
        
-
-
-
-        
-
-
         public List<string> GetAllFlightNames()
         {
             var flightNames = new List<string>();

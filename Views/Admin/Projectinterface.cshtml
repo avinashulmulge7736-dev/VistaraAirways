@@ -2,92 +2,197 @@
     ViewBag.Title = "Vistara Airways Admin Panel";
     Layout = null;
 }
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <title>@ViewBag.Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
     <style>
         body {
             margin: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(to bottom right, #eef6fb, #ffffff);
+            background: linear-gradient( to bottom right, rgba(255, 255, 255, 0.88), rgba(238, 246, 251, 0.88) ), url('https://thumbs.dreamstime.com/b/modern-airport-airplane-view-large-glass-windows-sunlit-terminal-interior-moving-walkways-plane-381069909.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
         }
+
+
+
+            body.dark-mode {
+                background: linear-gradient(to bottom right, #1c1c1c, #333);
+                color: #f2f2f2;
+            }
+
+        /* Transparent section fix */
+        .info-section,
+        .ads-section {
+            background-color: transparent;
+        }
+
+        /* Optional: enhance cards for glass-like feel */
+        .card,
+        .ad-box {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(4px);
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .card:hover,
+            .ad-box:hover {
+                transform: scale(1.07);
+                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+                cursor: pointer;
+            }
+
 
         header {
             background-color: #004080;
             color: white;
-            padding: 10px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            padding: 20px 30px 0;
         }
 
-            header .title {
-                flex-grow: 1;
-                text-align: center;
-                font-size: 22px;
-                font-weight: bold;
-                color: white;
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .title {
+            font-size: 26px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .dark-toggle {
+            position: absolute;
+            right: 0;
+            padding-right: 15px;
+            font-size: 20px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            background-color: #003366;
+            padding: 10px 0;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #002b5c;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: scroll-left 15s linear infinite;
+            color: white;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        @@keyframes scroll-left {
+            0% {
+                transform: translateX(0);
             }
 
-            header .nav-buttons a {
-                color: white;
-                margin-left: 15px;
-                text-decoration: none;
-                font-weight: 500;
-                padding: 6px 12px;
-                border-radius: 4px;
-                transition: background 0.3s ease;
+            100% {
+                transform: translateX(-100%);
             }
+        }
 
-                header .nav-buttons a:hover {
-                    background-color: #0066cc;
-                }
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            padding: 20px 30px;
+            background-color: #e6f0ff;
+            text-align: center;
+        }
+
+        .nav-grid a {
+            display: block;
+            background-color: #004080;
+            color: white;
+            text-decoration: none;
+            padding: 12px 0;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .nav-grid a:hover {
+            background-color: #0066cc;
+        }
+
+        .nav-grid a i {
+            margin-right: 6px;
+            font-size: 16px;
+        }
+
+        body.dark-mode .nav-grid a,
+        body.dark-mode .card,
+        body.dark-mode .footer-note {
+            background-color: #222;
+            color: #fff;
+            border-color: #555;
+        }
+
+        body.dark-mode .card p,
+        body.dark-mode .info-section p {
+            color: #ccc;
+        }
 
         .hero {
             text-align: center;
             padding: 60px 30px 30px;
         }
 
-            .hero h1 {
-                font-size: 36px;
-                color: #003366;
-                margin-bottom: 15px;
-            }
+        .hero h1 {
+            font-size: 36px;
+            color: #003366;
+            margin-bottom: 15px;
+        }
 
-            .hero p {
-                font-size: 18px;
-                color: #555;
-                max-width: 700px;
-                margin: 0 auto;
-            }
+        .hero p {
+            font-size: 18px;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto;
+        }
 
         .info-section {
             text-align: center;
             padding: 40px 30px;
         }
 
-            .info-section img {
-                max-width: 400px;
-                width: 90%;
-                border-radius: 10px;
-                margin-bottom: 20px;
-            }
+        .info-section img {
+            max-width: 400px;
+            width: 90%;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
 
-            .info-section h2 {
-                font-size: 28px;
-                color: #003366;
-                margin-bottom: 15px;
-            }
+        .info-section h2 {
+            font-size: 28px;
+            color: #003366;
+            margin-bottom: 15px;
+        }
 
-            .info-section p {
-                font-size: 16px;
-                color: #444;
-                max-width: 800px;
-                margin: 0 auto 30px;
-            }
+        .info-section p {
+            font-size: 16px;
+            color: #444;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
 
         .cards-container {
             display: flex;
@@ -104,48 +209,161 @@
             width: 260px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
             text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transform-origin: center;
         }
 
-            .card h3 {
-                color: #004080;
-                margin-bottom: 10px;
-            }
+        .card:hover {
+            transform: scale(1.07);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+            z-index: 10;
+            cursor: pointer;
+        }
 
-            .card p {
-                color: #333;
-                font-size: 14px;
-            }
+        .card h3 {
+            color: #004080;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #333;
+            font-size: 14px;
+        }
 
         .footer-note {
             text-align: center;
             padding: 20px;
             font-size: 14px;
             color: #666;
-            background-color:darkcyan;
+            background-color: darkcyan;
             margin-top: 40px;
-            color:black;
+            color: black;
         }
+
+        body.dark-mode .hero h1,
+        body.dark-mode .info-section h2 {
+            color: #f2f2f2;
+        }
+
+      .ads-section {
+    padding: 40px 30px;
+    background-color: transparent; /* ✅ Fixed */
+    text-align: center;
+}
+
+
+        .ads-section h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: #003366;
+        }
+
+        .ads-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .ad-box {
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            width: 300px;
+            padding: 15px;
+            text-align: left;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .ad-box img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .ad-box h4 {
+            color: #004080;
+            margin-bottom: 8px;
+        }
+
+        .ad-box p {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .ad-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-container {
+            margin-top: 30px;
+        }
+
+        .video-container iframe {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
     </style>
 </head>
 <body>
 
     <header>
-        <div class="title">Vistara Airways</div>
-        <div class="nav-buttons">
-            <a href="Login">Login</a>
-            <a href="contactus">Contact Us</a>
-            <a href="aboutus">About Us</a>
+        <div class="top-bar">
+            <div class="title">Vistara Operations Management Portal</div>
+            <div class="dark-toggle" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+                <i class="bi bi-moon-stars"></i>
+            </div>
+        </div>
+
+        <div class="marquee-container">
+            <div class="marquee-text">
+                ✈ Welcome to the Vistara Airways Admin Dashboard – Manage Flights, Passengers, and Operations Seamlessly.
+            </div>
         </div>
     </header>
 
+    <div class="nav-grid">
+        <a href="Login"><i class="bi bi-box-arrow-in-right"></i>Login</a>
+        <a href="contactus"><i class="bi bi-telephone"></i>Contact Us</a>
+        <a href="aboutus"><i class="bi bi-info-circle"></i>About Us</a>
+        <a href="ehome"><i class="bi bi-calendar-check"></i>Flight Management</a>
+        <a href="FlightLogs"><i class="bi bi-person-lines-fill"></i>Passenger Logs</a>
+        <a href="CrewManagement"><i class="bi bi-people-fill"></i>Crew Management</a>
+    </div>
+
     <div class="hero">
-        <h1>Vistara Airways Admin Panel</h1>
+        <h1>Vistara Airways Services</h1>
         <p>Seamlessly manage airline operations with real-time access to flights, passenger information, and internal data systems.</p>
     </div>
+    <div class="info-section">
+    <h2>Today's Live Overview</h2>
+    <div class="cards-container">
+        <div class="card">
+            <h3>Total Flights Today</h3>
+            <p>24</p> <!-- Replace with dynamic value -->
+        </div>
+        <div class="card">
+            <h3>Passengers Checked-In</h3>
+            <p>548</p>
+        </div>
+        <div class="card">
+            <h3>Crew Members On Duty</h3>
+            <p>87</p>
+        </div>
+        <div class="card">
+            <h3>System Health</h3>
+            <p><span style="color: green;">All Systems Operational</span></p>
+        </div>
+    </div>
+</div>
 
     <div class="info-section">
         <img src="~/Content/Images/po.jpg" alt="Airplane" />
-
         <h2>Dashboard Overview</h2>
         <p>
             The Admin Interface provides a streamlined and intuitive experience for aviation administrators. With clean modules and interactive layouts,
@@ -172,9 +390,39 @@
         </div>
     </div>
 
+    <div class="ads-section">
+        <h2>Featured Notices & Promotions</h2>
+        <div class="ads-container">
+            <div class="ad-box">
+                <h4>Festive Fare Offers!</h4>
+                <p>Book now and get up to 30% off on all domestic flights this season. Limited period deal.</p>
+            </div>
+            <div class="ad-box">
+                <h4>Vistara Select Program</h4>
+                <p>Enroll in our exclusive loyalty program and unlock premium travel benefits and upgrades.</p>
+            </div>
+        </div>
+
+        <div class="video-container">
+            <iframe width="560" height="315"
+                    src="https://www.youtube.com/embed/8gE4o1RfhUg?autoplay=1&mute=1&loop=1&playlist=8gE4o1RfhUg"
+                    title="Vistara Inflight Safety Video" frameborder="0"
+                    allow="autoplay; encrypted-media"
+                    allowfullscreen>
+            </iframe>
+        </div>
+
+    </div>
+
     <div class="footer-note">
         &copy; 2025 Vistara Airways | Admin System UI
     </div>
+
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+    </script>
 
 </body>
 </html>

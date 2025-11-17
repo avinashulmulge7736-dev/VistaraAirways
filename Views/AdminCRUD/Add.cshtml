@@ -5,149 +5,176 @@
     Layout = null;
 }
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<html data-bs-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewBag.Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<!-- Background Style -->
-<style>
-    body {
-        background: linear-gradient(to bottom right, #e0f7fa, #f1f8e9);
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
 
-    .card {
-        border: none;
-        border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    }
+        body {
+            background-size: cover;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ddd;
+        }
 
-    .card-header {
-        border-top-left-radius: 12px;
-        border-top-right-radius: 12px;
-    }
+        .container {
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
 
-    .btn-success, .btn-secondary {
-        border-radius: 30px;
-        font-weight: 500;
-    }
+        .card {
+            background-color: #2a2a2a;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
 
-    h2, h5 {
-        font-weight: 600;
-    }
-</style>
+        .card-header {
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            background-clip: padding-box;
+        }
 
-<div class="container mt-5">
-    <div class="text-center mb-4">
-        <h2 class="text-primary">✈️ Add Flight Details</h2>
-        <p class="text-muted">Please provide accurate flight and fare information.</p>
+        .btn-success, .btn-secondary {
+            border-radius: 30px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            background-color: #3a3a3a;
+            color: #eee;
+            border-color: #555;
+        }
+
+            .form-control:focus {
+                background-color: #4a4a4a;
+                color: #fff;
+                border-color: #777;
+                box-shadow: 0 0 0 0.2rem rgba(150,150,150,0.25);
+            }
+
+        .text-primary {
+            color: #4dabf7 !important;
+        }
+
+        .text-muted {
+            color: #bbb !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="text-primary">✈️ Add Flight Details</h2>
+            <p class="text-muted">Please provide accurate flight and fare information.</p>
+        </div>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header text-white" style="background: linear-gradient(to right, #FF6F61, #D72638);">
+                            <h5 class="mb-0">Flight Details</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                @Html.LabelFor(m => m.FCode)
+                                @Html.TextBoxFor(m => m.FCode, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.FCode, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="mb-3">
+                                @Html.LabelFor(m => m.FName, "Flight Name")
+                                @Html.TextBoxFor(m => m.FName, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.FName, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="mb-3">
+                                @Html.LabelFor(m => m.Source)
+                                @Html.TextBoxFor(m => m.Source, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.Source, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="mb-3">
+                                @Html.LabelFor(m => m.Destination)
+                                @Html.TextBoxFor(m => m.Destination, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.Destination, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="mb-3">
+                                @Html.LabelFor(m => m.Arrival, "Arrival Time")
+                                @Html.TextBoxFor(m => m.Arrival, new { @class = "form-control", type = "datetime-local" })
+                                @Html.ValidationMessageFor(m => m.Arrival, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="mb-3">
+                                @Html.LabelFor(m => m.Depature, "Departure Time")
+                                @Html.TextBoxFor(m => m.Depature, new { @class = "form-control", type = "datetime-local" })
+                                @Html.ValidationMessageFor(m => m.Depature, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header text-white" style="background: linear-gradient(to right, #00b4db, #0083b0);">
+                            <h5 class="mb-0">Fare Details</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                @Html.LabelFor(m => m.Exe_Seats)
+                                @Html.TextBoxFor(m => m.Exe_Seats, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.Exe_Seats, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="mb-3">
+                                @Html.LabelFor(m => m.Exe_Fare)
+                                @Html.TextBoxFor(m => m.Exe_Fare, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.Exe_Fare, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="mb-3">
+                                @Html.LabelFor(m => m.Eco_Seats)
+                                @Html.TextBoxFor(m => m.Eco_Seats, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.Eco_Seats, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="mb-3">
+                                @Html.LabelFor(m => m.Eco_Fare)
+                                @Html.TextBoxFor(m => m.Eco_Fare, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.Eco_Fare, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="mb-3">
+                                @Html.LabelFor(m => m.Bus_Seats, "General Seats")
+                                @Html.TextBoxFor(m => m.Bus_Seats, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.Bus_Seats, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="mb-3">
+                                @Html.LabelFor(m => m.Bus_Fare, "General Fare")
+                                @Html.TextBoxFor(m => m.Bus_Fare, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.Bus_Fare, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <input type="submit" value="Insert" class="btn btn-success px-5 me-3" />
+                <input type="reset" value="Cancel" class="btn btn-secondary px-5" />
+            </div>
+        }
     </div>
 
-    @using (Html.BeginForm())
-    {
-        @Html.AntiForgeryToken()
-
-        <div class="row g-4">
-            <!-- Flight Details Column -->
-            <div class="col-md-6">
-                <div class="card">
-                    <div class="card-header text-white" style="background: linear-gradient(to right, #FF6F61, #D72638);">
-                        <h5 class="mb-0">Flight Details</h5>
-                    </div>
-                    <div class="card-body">
-                        <div class="mb-3">
-                            @Html.LabelFor(m => m.FCode)
-                            @Html.TextBoxFor(m => m.FCode, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(m => m.FCode, "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="mb-3">
-                            @Html.LabelFor(m => m.FName, "Flight Name")
-                            @Html.TextBoxFor(m => m.FName, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(m => m.FName, "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="mb-3">
-                            @Html.LabelFor(m => m.Source)
-                            @Html.TextBoxFor(m => m.Source, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(m => m.Source, "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="mb-3">
-                            @Html.LabelFor(m => m.Destination)
-                            @Html.TextBoxFor(m => m.Destination, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(m => m.Destination, "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="mb-3">
-                            @Html.LabelFor(m => m.Arrival, "Arrival Time")
-                            @Html.TextBoxFor(m => m.Arrival, new { @class = "form-control", type = "datetime-local" })
-                            @Html.ValidationMessageFor(m => m.Arrival, "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="mb-3">
-                            @Html.LabelFor(m => m.Depature, "Departure Time")
-                            @Html.TextBoxFor(m => m.Depature, new { @class = "form-control", type = "datetime-local" })
-                            @Html.ValidationMessageFor(m => m.Depature, "", new { @class = "text-danger" })
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Fare Details Column -->
-            <div class="col-md-6">
-                <div class="card">
-                    <div class="card-header text-white" style="background: linear-gradient(to right, #00b4db, #0083b0);">
-                        <h5 class="mb-0">Fare Details</h5>
-                    </div>
-                    <div class="card-body">
-                        <div class="mb-3">
-                            @Html.LabelFor(m => m.Exe_Seats)
-                            @Html.TextBoxFor(m => m.Exe_Seats, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(m => m.Exe_Seats, "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="mb-3">
-                            @Html.LabelFor(m => m.Exe_Fare)
-                            @Html.TextBoxFor(m => m.Exe_Fare, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(m => m.Exe_Fare, "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="mb-3">
-                            @Html.LabelFor(m => m.Eco_Seats)
-                            @Html.TextBoxFor(m => m.Eco_Seats, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(m => m.Eco_Seats, "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="mb-3">
-                            @Html.LabelFor(m => m.Eco_Fare)
-                            @Html.TextBoxFor(m => m.Eco_Fare, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(m => m.Eco_Fare, "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="mb-3">
-                            @Html.LabelFor(m => m.Bus_Seats, "General Seats")
-                            @Html.TextBoxFor(m => m.Bus_Seats, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(m => m.Bus_Seats, "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="mb-3">
-                            @Html.LabelFor(m => m.Bus_Fare, "General Fare")
-                            @Html.TextBoxFor(m => m.Bus_Fare, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(m => m.Bus_Fare, "", new { @class = "text-danger" })
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Buttons -->
-        <div class="text-center mt-4">
-            <input type="submit" value="Insert" class="btn btn-success px-5 me-3" />
-            <input type="reset" value="Cancel" class="btn btn-secondary px-5" />
-        </div>
+    @section Scripts {
+        @Scripts.Render("~/bundles/jqueryval")
     }
 
-</div>
-
-@section Scripts {
-    @Scripts.Render("~/bundles/jqueryval")
-}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

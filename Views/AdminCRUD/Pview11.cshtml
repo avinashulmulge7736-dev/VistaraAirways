@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "Passenger Booking List";
-    Layout = null; // remove if using shared layout
+    Layout = null; // Remove this if using a shared layout
 }
 
 <!DOCTYPE html>
@@ -12,63 +12,27 @@
     <title>@ViewBag.Title</title>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(to right, #e0eafc, #cfdef3);
             margin: 0;
             padding: 40px;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #dfe9f3, #ffffff);
+            color: #333;
         }
 
         h2 {
             text-align: center;
-            color: #003366;
+            color: #1a1a2e;
             margin-bottom: 30px;
-        }
-
-        .action-link {
-            color: #1a73e8;
-            margin-right: 8px;
-            text-decoration: none;
-        }
-
-            .action-link:hover {
-                text-decoration: underline;
-            }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background-color: white;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        th, td {
-            padding: 14px 16px;
-            text-align: left;
-        }
-
-        th {
-            background-color: gray;
-            color: white;
-            font-weight: 600;
-        }
-
-        tr:nth-child(even) {
-            background-color: #f9f9f9;
-        }
-
-        tr:hover {
-            background-color: #eef5ff;
-        }
-
-        td {
-            color: #333;
+            font-size: 32px;
         }
 
         .table-wrapper {
-            max-width: 1000px;
+            max-width: 1100px;
             margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
         }
 
         .top-button {
@@ -77,17 +41,114 @@
         }
 
             .top-button a {
-                background-color: #007bff;
+                background: linear-gradient(to right, #007bff, #0056b3);
                 color: white;
-                padding: 10px 16px;
+                padding: 12px 22px;
                 text-decoration: none;
-                border-radius: 6px;
                 font-weight: bold;
+                font-size: 15px;
+                border-radius: 8px;
+                transition: all 0.3s ease-in-out;
+                box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4);
+                display: inline-block;
             }
 
                 .top-button a:hover {
-                    background-color: #0056b3;
+                    background: linear-gradient(to right, #0056b3, #003d80);
+                    transform: scale(1.05);
+                    box-shadow: 0 6px 14px rgba(0, 86, 179, 0.5);
                 }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        th {
+            background-color: #3f51b5;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        tr {
+            transition: background 0.3s ease-in-out, transform 0.2s ease;
+        }
+
+            tr:hover {
+                background-color: #e3f2fd;
+                transform: scale(1.01);
+            }
+
+        td {
+            font-size: 14.5px;
+            transition: background 0.2s ease;
+        }
+
+            td:hover {
+                background-color: #f0f8ff;
+            }
+
+        .cancel-btn {
+            background: #ff4d4f;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(255, 77, 79, 0.4);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .cancel-btn:hover {
+                background: #c82333;
+                box-shadow: 0 4px 12px rgba(255, 77, 79, 0.6);
+            }
+
+        @@media (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tr {
+                margin-bottom: 15px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 10px;
+                background: #fff;
+            }
+
+            td {
+                padding: 10px;
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+            }
+
+                td::before {
+                    content: attr(data-label);
+                    position: absolute;
+                    left: 15px;
+                    width: 45%;
+                    padding-right: 10px;
+                    font-weight: bold;
+                    text-align: left;
+                }
+        }
     </style>
 </head>
 <body>
@@ -95,7 +156,7 @@
         <h2>Passenger Booking List</h2>
 
         <div class="top-button">
-            <a href="@Url.Action("Create", "Booking")" class="nav-button">Book Now</a>
+            <a href="@Url.Action("Create", "Booking")">+ Book New Ticket</a>
         </div>
 
         <table>
@@ -117,17 +178,22 @@
                 @foreach (var item in Model)
                 {
                     <tr>
-                        <td>@item.FlyDate.ToString("dd MMM yyyy")</td>
-                        <td>@item.Pass_Name</td>
-                        <td>@item.Addr</td>
-                        <td>@item.Phone</td>
-                        <td>@item.Class</td>
-                        <td>@item.SeatNo</td>
-                        <td>@item.CrdtNo</td>
-                        <td>₹ @item.Fare.ToString("N2")</td>
-                        <td>@item.FCode</td>
-                        <td>
-                            <a href="@Url.Action("Deleteemp", new { fcode = item.FCode, seatNo = item.SeatNo })" class="action-link">cancel</a>
+                        <td data-label="Fly Date">@item.FlyDate.ToString("dd MMM yyyy")</td>
+                        <td data-label="Passenger Name">@item.Pass_Name</td>
+                        <td data-label="Address">@item.Addr</td>
+                        <td data-label="Phone">@item.Phone</td>
+                        <td data-label="Class">@item.Class</td>
+                        <td data-label="Seat No">@item.SeatNo</td>
+                        <td data-label="Credit No">@item.CrdtNo</td>
+                        <td data-label="Fare">₹ @item.Fare.ToString("N2")</td>
+                        <td data-label="Flight Code">@item.FCode</td>
+                        <td data-label="Action">
+                            <form action="@Url.Action("Deleteemp", new { fcode = item.FCode, seatNo = item.SeatNo })"
+                                  method="post"
+                                  style="display:inline;"
+                                  onsubmit="return confirm('Are you sure you want to cancel this ticket?');">
+                                <button type="submit" class="cancel-btn">Cancel Ticket</button>
+                            </form>
                         </td>
                     </tr>
                 }

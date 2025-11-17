@@ -1,8 +1,8 @@
 ﻿@model IEnumerable<VistaraAirways.Models.Booking>
 
 @{
-    ViewBag.Title = "Passenger Bookings";
-    Layout = null;
+    ViewBag.Title = "Passenger Booking List";
+    Layout = null; // Remove this if using a shared layout
 }
 
 <!DOCTYPE html>
@@ -12,59 +12,152 @@
     <title>@ViewBag.Title</title>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(to right, #e0eafc, #cfdef3);
             margin: 0;
             padding: 40px;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #dfe9f3, #ffffff);
+            color: #333;
         }
 
         h2 {
             text-align: center;
-            color: #003366;
+            color: #1a1a2e;
             margin-bottom: 30px;
+            font-size: 32px;
         }
+
+        .table-wrapper {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .top-button {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+            .top-button a {
+                background: linear-gradient(to right, #007bff, #0056b3);
+                color: white;
+                padding: 12px 22px;
+                text-decoration: none;
+                font-weight: bold;
+                font-size: 15px;
+                border-radius: 8px;
+                transition: background 0.3s ease-in-out;
+                box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4);
+            }
+
+                .top-button a:hover {
+                    background: linear-gradient(to right, #0056b3, #003d80);
+                }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            background-color: white;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
+            margin-top: 10px;
+            border-radius: 10px;
             overflow: hidden;
         }
 
         th, td {
-            padding: 14px 16px;
+            padding: 16px 20px;
             text-align: left;
+            border-bottom: 1px solid #eaeaea;
         }
 
         th {
-            background-color:gray;
+            background-color: #3f51b5;
             color: white;
             font-weight: 600;
+            font-size: 15px;
+            transition: background-color 0.3s;
         }
 
-        tr:nth-child(even) {
-            background-color: #f9f9f9;
+        tr {
+            transition: all 0.2s ease-in-out;
         }
 
-        tr:hover {
-            background-color: #eef5ff;
+        tbody tr:hover {
+            background-color: #f0f4ff;
+            transform: scale(1.005);
+            box-shadow: 0 4px 12px rgba(63, 81, 181, 0.15);
+        }
+
+        tbody td:hover {
+            background-color: #e8edff;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        thead th:hover {
+            background-color: #5c6bc0;
         }
 
         td {
-            color: #333;
+            font-size: 14.5px;
         }
 
-        .table-wrapper {
-            max-width: 1000px;
-            margin: auto;
+        .cancel-btn {
+            background: #ff4d4f;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .cancel-btn:hover {
+                background: #e03131;
+                box-shadow: 0 0 8px rgba(255, 77, 79, 0.6);
+            }
+
+        @@media (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tr {
+                margin-bottom: 15px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 10px;
+                background: #fff;
+            }
+
+            td {
+                padding: 10px;
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+            }
+
+                td::before {
+                    content: attr(data-label);
+                    position: absolute;
+                    left: 15px;
+                    width: 45%;
+                    padding-right: 10px;
+                    font-weight: bold;
+                    text-align: left;
+                }
         }
     </style>
 </head>
 <body>
     <div class="table-wrapper">
-        <h2>Passenger Booking Details</h2>
+        <h2>Passenger Booking List</h2>
+
         <table>
             <thead>
                 <tr>
@@ -83,15 +176,15 @@
                 @foreach (var item in Model)
                 {
                     <tr>
-                        <td>@item.FlyDate.ToString("dd MMM yyyy")</td>
-                        <td>@item.Pass_Name</td>
-                        <td>@item.Addr</td>
-                        <td>@item.Phone</td>
-                        <td>@item.Class</td>
-                        <td>@item.SeatNo</td>
-                        <td>@item.CrdtNo</td>
-                        <td>₹ @item.Fare</td>
-                        <td>@item.FCode</td>
+                        <td data-label="Fly Date">@item.FlyDate.ToString("dd MMM yyyy")</td>
+                        <td data-label="Passenger Name">@item.Pass_Name</td>
+                        <td data-label="Address">@item.Addr</td>
+                        <td data-label="Phone">@item.Phone</td>
+                        <td data-label="Class">@item.Class</td>
+                        <td data-label="Seat No">@item.SeatNo</td>
+                        <td data-label="Credit No">@item.CrdtNo</td>
+                        <td data-label="Fare">₹ @item.Fare.ToString("N2")</td>
+                        <td data-label="Flight Code">@item.FCode</td>
                     </tr>
                 }
             </tbody>
